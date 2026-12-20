@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151514" media="(prefers-color-scheme: dark)">
+<title>40 Hədis</title>
+<meta name="claude:search" content="Dostlarla 40 qısa hədis əzbərləmək üçün telefon səhifəsi. Hər ekranda bir hədis: ərəb mətni, türk, Azərbaycan, ingilis və ya alman dilində tərcümə və səs. Səsi seçilən sayda təkrarlamaq, 50–100% sürətlə dinləmək, mətni gizlədib yoxlamaq və əzbərlənənləri işarələmək olur. Hədis əzbər proqramı, audio pleyer.">
+<link rel="preload" href="fonts/hamdullah.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Hamdullah";src:url("fonts/hamdullah.woff2") format("woff2");font-display:swap}
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1f1d1a;--sub:#6b665d;--line:#e4ddcf;--acc:#0f6e56;--acc-bg:#e1f2ea;--acc-ink:#085041;--ok:#3b6d11;--ok-bg:#eaf3de;--chip:#f0ebe0;--shade:rgba(20,18,14,.45)}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--card:#1f1e1c;--ink:#efece5;--sub:#a29d93;--line:#34322e;--acc:#5dcaa5;--acc-bg:#123a30;--acc-ink:#9fe1cb;--ok:#97c459;--ok-bg:#253517;--chip:#2a2926;--shade:rgba(0,0,0,.6)}}
+:root[data-theme=dark]{--bg:#151514;--card:#1f1e1c;--ink:#efece5;--sub:#a29d93;--line:#34322e;--acc:#5dcaa5;--acc-bg:#123a30;--acc-ink:#9fe1cb;--ok:#97c459;--ok-bg:#253517;--chip:#2a2926;--shade:rgba(0,0,0,.6)}:root[data-theme=light]{--bg:#f6f3ec;--card:#fffdf8;--ink:#1f1d1a;--sub:#6b665d;--line:#e4ddcf;--acc:#0f6e56;--acc-bg:#e1f2ea;--acc-ink:#085041;--ok:#3b6d11;--ok-bg:#eaf3de;--chip:#f0ebe0;--shade:rgba(20,18,14,.45)}
+:root[data-theme=dark] .play{color:#08261e}:root[data-theme=light] .play{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100dvh}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 8px 6px}
+.ib{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.ib:active{background:var(--chip)}
+.ib svg{width:26px;height:26px}
+.title{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:600;padding:10px 16px;border-radius:24px}
+.title:active{background:var(--chip)}
+.title svg{width:18px;height:18px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 18px 16px;touch-action:pan-y}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px 18px;position:relative}
+.ar{font-family:"Hamdullah","Amiri","Noto Naskh Arabic",serif;direction:rtl;text-align:center;line-height:2.15;margin:0 0 14px;word-spacing:2px}
+.tr{font-size:17px;line-height:1.6;text-align:center;margin:0 0 10px}
+.src{font-size:14px;color:var(--sub);text-align:center;font-style:italic;margin:0}
+.hidden-box{display:none;width:100%;text-align:center;color:var(--sub);font-size:15px;padding:34px 0;border:1.5px dashed var(--line);border-radius:14px}
+.card.hide .ar,.card.hide .tr,.card.hide .src{display:none}
+.card.hide .hidden-box{display:block}
+.card.peek .ar,.card.peek .tr,.card.peek .src{display:block}
+.card.peek .hidden-box{display:none}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:15px;padding:10px 16px;border-radius:22px;background:var(--chip);min-height:44px}
+.pill svg{width:18px;height:18px}
+.pill.on{background:var(--ok-bg);color:var(--ok)}
+.pill.on2{background:var(--acc-bg);color:var(--acc-ink)}
+.player{background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(14px + env(safe-area-inset-bottom));position:sticky;bottom:0}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.meta b{color:var(--acc-ink);font-weight:600}
+.ctl{display:flex;align-items:center;justify-content:space-between}
+.chipb{min-width:64px;height:44px;border-radius:22px;background:var(--chip);font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 12px;font-variant-numeric:tabular-nums}
+.chipb svg{width:18px;height:18px}
+.play{width:68px;height:68px;border-radius:34px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme:dark){.play{color:#08261e}}
+.play svg{width:32px;height:32px}
+.play:active,.chipb:active,.pill:active{transform:scale(.96)}
+.overlay{position:fixed;inset:0;background:var(--shade);display:none;z-index:10}
+.overlay.open{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));z-index:11;transform:translateY(105%);transition:transform .22s ease;max-height:92dvh;overflow:auto}
+.sheet.open{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sh h2{font-size:18px;margin:0}
+.lbl{font-size:14px;color:var(--sub);margin:16px 0 8px}
+.opts{display:grid;gap:8px}
+.o3{grid-template-columns:repeat(3,1fr)}.o4{grid-template-columns:repeat(4,1fr)}.o5{grid-template-columns:repeat(5,1fr)}
+.opt{height:46px;border-radius:12px;background:var(--chip);font-size:16px;font-variant-numeric:tabular-nums}
+.opt.sel{background:var(--acc-bg);color:var(--acc-ink);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.step{display:flex;align-items:center;justify-content:center;gap:22px}
+.step button{width:52px;height:52px;border-radius:26px;background:var(--chip);font-size:24px}
+.step output{font-size:28px;font-weight:600;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;justify-content:space-between;padding:14px 0 4px;border-top:1px solid var(--line);margin-top:18px;font-size:16px}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:left .15s}
+.sw[aria-checked="true"]{background:var(--acc)}
+.sw[aria-checked="true"]::after{left:25px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.grid button{height:50px;border-radius:12px;background:var(--chip);font-size:16px;font-variant-numeric:tabular-nums}
+.grid button.done{background:var(--ok-bg);color:var(--ok);font-weight:600}
+.grid button.cur{box-shadow:inset 0 0 0 2px var(--acc);font-weight:700}
+.legend{font-size:13px;color:var(--sub);text-align:center;margin-top:12px}
+.legend .g{color:var(--ok)}.legend .b{color:var(--acc)}
+.cnt{font-size:14px;color:var(--ok);font-weight:600}
+.langs{display:flex;justify-content:center;gap:6px;padding:0 16px 4px}
+.langs button{min-width:52px;height:36px;border-radius:18px;font-size:14px;font-weight:600;color:var(--sub);background:var(--chip)}
+.langs button.sel{background:var(--acc-bg);color:var(--acc-ink);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="ib" id="prevTop" aria-label="Əvvəlki hədis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="title" id="openList" aria-haspopup="dialog"><span id="titleTxt">Hədis 1 / 40</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button class="ib" id="nextTop" aria-label="Növbəti hədis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</header>
+<nav class="langs" id="langs" aria-label="Tərcümə dili"></nav>
+
+<main id="main">
+  <div class="card" id="card">
+    <p class="ar" id="ar" lang="ar"></p>
+    <p class="tr" id="tr"></p>
+    <p class="src" id="src"></p>
+    <button class="hidden-box" id="hiddenBox" type="button" data-i="peek"></button>
+  </div>
+  <div class="acts">
+    <button class="pill" id="hideBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8M9.9 5.1A9.7 9.7 0 0112 5c5 0 9 4.5 10 7a13 13 0 01-3 4M6.6 6.6C4.3 8 2.7 10.2 2 12c1 2.5 5 7 10 7 1.6 0 3-.4 4.3-1"/></svg><span>Mətni gizlət</span></button>
+    <button class="pill" id="doneBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span>Əzbərlədim</span></button>
+  </div>
+</main>
+
+<footer class="player">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="meta"><span id="tCur">0:00</span><span id="status"><span data-i="rep"></span> <b id="repTxt">0 / 10</b></span><span id="tDur">0:00</span></div>
+  <div class="ctl">
+    <button class="chipb" id="speedBtn" aria-label="Sürət"><span id="speedTxt">100%</span></button>
+    <button class="ib" id="prevBtn" aria-label="Əvvəlki hədis"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="play" id="playBtn" aria-label="Oynat"><svg id="icPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><svg id="icPause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+    <button class="ib" id="nextBtn" aria-label="Növbəti hədis"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+    <button class="chipb" id="repBtn" aria-label="Təkrar sayı"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 01-4 4H4"/></svg><span id="repBtnTxt">10</span></button>
+  </div>
+  <div class="sr" aria-live="polite" aria-atomic="true" id="live"></div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<section class="sheet" id="listSheet" role="dialog" aria-modal="true" aria-label="Hədislərin siyahısı">
+  <div class="grab"></div>
+  <div class="sh"><h2 data-i="list"></h2><span class="cnt" id="doneCnt">0 / 40 əzbər</span></div>
+  <div class="grid" id="grid"></div>
+  <p class="legend"><span class="g" data-i="green"></span> · <span class="b" data-i="frame"></span></p>
+</section>
+
+<section class="sheet" id="setSheet" role="dialog" aria-modal="true" aria-label="Sürət və təkrar">
+  <div class="grab"></div>
+  <div class="sh"><h2 data-i="set"></h2><button class="ib" id="closeSet" aria-label="Bağla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="lbl" data-i="speed"></p>
+  <div class="opts o3" id="speedOpts"></div>
+  <p class="lbl" data-i="reps"></p>
+  <div class="step"><button id="repMinus" aria-label="Azalt">−</button><output id="repOut">10</output><button id="repPlus" aria-label="Artır">+</button></div>
+  <div class="opts o5" id="repOpts" style="margin-top:12px"></div>
+  <p class="lbl" data-i="gap"></p>
+  <div class="opts o4" id="gapOpts"></div>
+  <div class="row"><span data-i="auto"></span><button class="sw" id="autoSw" role="switch" aria-checked="false" aria-label="Sonra növbəti hədisə keç"></button></div>
+  <p class="lbl" data-i="fs"></p>
+  <div class="opts o4" id="fsOpts"></div>
+</section>
+
+<audio id="au" preload="auto"></audio>
+
+<script>
+const H = [{"ar": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", "t": {"tr": "Ameller ancak niyetlere göredir.", "az": "Əməllər ancaq niyyətlərə görədir.", "en": "Actions are only by intentions.", "de": "Die Taten sind nur gemäß den Absichten."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "الدِّينُ النَّصِيحَةُ", "t": {"tr": "Din nasihattir (samimi hayırhahlıktır).", "az": "Din nəsihətdir (səmimi xeyirxahlıqdır).", "en": "The religion is sincere counsel (naṣīḥa).", "de": "Die Religion ist aufrichtiger Rat (Nasiha)."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ", "t": {"tr": "Sizden biriniz, kendisi için istediğini kardeşi için de istemedikçe (gerçek anlamda) iman etmiş olmaz.", "az": "Özünüz üçün istədiyinizi qardaşınız üçün də istəməyincə, heç biriniz (həqiqi) iman etmiş olmaz.", "en": "None of you (truly) believes until he loves for his brother what he loves for himself.", "de": "Keiner von euch glaubt (wahrhaft), bis er für seinen Bruder liebt, was er für sich selbst liebt."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "مَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "t": {"tr": "Allah'a ve ahiret gününe iman eden ya hayır söylesin ya da sussun.", "az": "Allaha və Axirət gününə iman edən ya xeyir danışsın, ya da sussun.", "en": "Whoever believes in Allah and the Last Day, let him speak good or remain silent.", "de": "Wer an Allah und den Jüngsten Tag glaubt, soll Gutes sprechen oder schweigen."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "لَا تَغْضَبْ", "t": {"tr": "Öfkelenme.", "az": "Qəzəblənmə.", "en": "Do not become angry.", "de": "Werde nicht zornig."}, "s": {"az": "Buxari", "tr": "Buhârî", "en": "Bukhari", "de": "Buchari"}}, {"ar": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ", "t": {"tr": "Kişinin müslümanlığının güzelliğinden biri de kendisini ilgilendirmeyen şeyi terk etmesidir.", "az": "Adamın müsəlmanlığının gözəlliyindən biri də onu maraqlandırmayan şeyi tərk etməsidir.", "en": "Part of the excellence of a person's Islam is leaving what does not concern him.", "de": "Zur Vortrefflichkeit des Islam eines Menschen gehört, dass er lässt, was ihn nichts angeht."}, "s": {"az": "Tirmizi, İbn Macə", "tr": "Tirmizî, İbn Mâce", "en": "Tirmidhi, Ibn Majah", "de": "Tirmidhi, Ibn Madscha"}}, {"ar": "اتَّقِ اللهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ", "t": {"tr": "Nerede olursan ol Allah'tan kork. Kötülüğün ardından iyilik yap ki onu silsin. İnsanlara güzel ahlakla davran.", "az": "Harada olsan Allahdan qorx. Pisliyin ardınca yaxşılıq et ki, onu silsin. İnsanlarla gözəl əxlaqla rəftar et.", "en": "Fear Allah wherever you are. Follow a bad deed with a good one and it will erase it. And treat people with good character.", "de": "Fürchte Allah, wo immer du bist. Lass auf eine schlechte Tat eine gute folgen, so löscht sie sie aus. Und begegne den Menschen mit gutem Charakter."}, "s": {"az": "Tirmizi", "tr": "Tirmizî", "en": "Tirmidhi", "de": "Tirmidhi"}}, {"ar": "الطُّهُورُ شَطْرُ الْإِيمَانِ", "t": {"tr": "Temizlik imanın yarısıdır.", "az": "Təmizlik imanın yarısıdır.", "en": "Purity is half of faith.", "de": "Reinheit ist die Hälfte des Glaubens."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ", "t": {"tr": "Müslüman, Müslümanların dilinden ve elinden emin olduğu kimsedir.", "az": "Müsəlman o kəsdir ki, müsəlmanlar onun dilindən və əlindən salamat qalsın.", "en": "The Muslim is the one from whose tongue and hand the Muslims are safe.", "de": "Der Muslim ist derjenige, vor dessen Zunge und Hand die Muslime sicher sind."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ", "t": {"tr": "Güzel söz sadakadır.", "az": "Xoş söz sədəqədir.", "en": "A good word is charity.", "de": "Ein gutes Wort ist eine Spende (Sadaqa)."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", "t": {"tr": "Kardeşinin yüzüne gülümsemen senin için sadakadır.", "az": "Qardaşının üzünə gülümsəməyin sənin üçün sədəqədir.", "en": "Your smiling in the face of your brother is charity for you.", "de": "Dein Lächeln ins Gesicht deines Bruders ist für dich eine Spende."}, "s": {"az": "Tirmizi", "tr": "Tirmizî", "en": "Tirmidhi", "de": "Tirmidhi"}}, {"ar": "مَنْ لَا يَرْحَمُ لَا يُرْحَمُ", "t": {"tr": "Merhamet etmeyene merhamet edilmez.", "az": "Rəhm etməyənə rəhm edilməz.", "en": "Whoever does not show mercy will not be shown mercy.", "de": "Wer nicht barmherzig ist, dem wird keine Barmherzigkeit erwiesen."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "إِنَّ اللهَ رَفِيقٌ يُحِبُّ الرِّفْقَ", "t": {"tr": "Allah Refîk'tir, rıfkı (yumuşaklığı) sever.", "az": "Allah Rəfiqdir, rifqi (yumşaqlığı) sevir.", "en": "Allah is Rafīq (Gentle) and loves gentleness.", "de": "Allah ist Rafiq (sanftmütig) und liebt die Sanftmut."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", "t": {"tr": "Sizin en hayırlınız Kur'an'ı öğrenen ve öğretendir.", "az": "Ən xeyirliniz Quranı öyrənən və öyrədəndir.", "en": "The best of you are those who learn the Quran and teach it.", "de": "Die Besten unter euch sind die, die den Koran lernen und lehren."}, "s": {"az": "Buxari", "tr": "Buhârî", "en": "Bukhari", "de": "Buchari"}}, {"ar": "مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ", "t": {"tr": "Bir hayra yol gösterene, onu yapanın sevabı kadar sevap vardır.", "az": "Xeyirə yol göstərənə onu edənin savabı qədər savab var.", "en": "Whoever guides to good will have a reward like that of the one who does it.", "de": "Wer zum Guten hinführt, erhält den gleichen Lohn wie der, der es tut."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا، وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ", "t": {"tr": "İyilikten hiçbir şeyi küçük görme; kardeşini güler yüzle karşılamak bile olsa.", "az": "Heç bir yaxşılığı xırda sayma, qardaşını güləruzlə qarşılamaq olsa belə.", "en": "Do not belittle any good deed, even meeting your brother with a cheerful face.", "de": "Unterschätze keine gute Tat, und sei es nur, deinem Bruder mit freundlichem Gesicht zu begegnen."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ", "t": {"tr": "Allah güzeldir, güzelliği sever.", "az": "Allah gözəldir, gözəlliyi sevir.", "en": "Allah is beautiful and loves beauty.", "de": "Allah ist schön und liebt die Schönheit."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ", "t": {"tr": "Güçlü kimse güreşte yenen değildir. Güçlü kimse ancak öfke anında kendine hâkim olandır.", "az": "Güclü adam güləşdə yıxan deyil. Güclü o kəsdir ki, qəzəb anında özünə hakim olsun.", "en": "The strong one is not the one who overcomes others in wrestling; the strong one is the one who controls himself when angry.", "de": "Stark ist nicht, wer im Ringkampf siegt; stark ist vielmehr, wer sich im Zorn beherrscht."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا", "t": {"tr": "Kolaylaştırın, zorlaştırmayın. Müjdeleyin, (insanları) nefret ettirmeyin.", "az": "Asanlaşdırın, çətinləşdirməyin. Müjdələyin, (insanları) qaçırtmayın.", "en": "Make things easy, do not make them difficult. Give glad tidings, do not drive people away.", "de": "Macht es leicht und macht es nicht schwer. Verkündet Frohes und schreckt (die Menschen) nicht ab."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "الْحَيَاءُ لَا يَأْتِي إِلَّا بِخَيْرٍ", "t": {"tr": "Hayâ ancak hayır getirir.", "az": "Həya yalnız xeyir gətirər.", "en": "Modesty brings nothing but good.", "de": "Schamhaftigkeit bringt nichts als Gutes."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "أَحَبُّ الْأَعْمَالِ إِلَى اللهِ أَدْوَمُهَا وَإِنْ قَلَّ", "t": {"tr": "Allah'a en sevimli amel, az da olsa devamlı olanıdır.", "az": "Allaha ən sevimli əməl az olsa da davamlı olanıdır.", "en": "The deeds most beloved to Allah are the most constant, even if few.", "de": "Die Allah liebsten Taten sind die beständigsten, auch wenn sie gering sind."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", "t": {"tr": "Kim ilim aramak için bir yola girerse, Allah bu sayede ona cennete giden yolu kolaylaştırır.", "az": "Kim elm axtarmaq üçün bir yola çıxsa, Allah bunun sayəsində ona Cənnətə gedən yolu asanlaşdırar.", "en": "Whoever takes a path seeking knowledge, Allah makes easy for him through it a path to Paradise.", "de": "Wer einen Weg beschreitet, um Wissen zu suchen, dem erleichtert Allah dadurch einen Weg ins Paradies."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ", "t": {"tr": "Yarım hurma ile de olsa (sadaka vererek) kendinizi ateşten koruyun.", "az": "Yarım xurma ilə də olsa, (sədəqə verərək) özünüzü oddan qoruyun.", "en": "Protect yourselves from the Fire, even with half a date (given in charity).", "de": "Schützt euch vor dem Feuer, und sei es mit einer halben Dattel (als Spende)."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي", "t": {"tr": "Sizin en hayırlınız ailesine en hayırlı olanınızdır. Ben de aileme karşı sizin en hayırlınızım.", "az": "Ən xeyirliniz ailəsinə ən xeyirli olanınızdır. Mən də ailəmə qarşı sizin ən xeyirlinizəm.", "en": "The best of you are those who are best to their families, and I am the best of you to my family.", "de": "Die Besten unter euch sind die, die am besten zu ihrer Familie sind, und ich bin der Beste von euch zu meiner Familie."}, "s": {"az": "Tirmizi", "tr": "Tirmizî", "en": "Tirmidhi", "de": "Tirmidhi"}}, {"ar": "لَا يَشْكُرُ اللهَ مَنْ لَا يَشْكُرُ النَّاسَ", "t": {"tr": "İnsanlara teşekkür etmeyen Allah'a şükretmez.", "az": "İnsanlara təşəkkür etməyən Allaha da şükür etməz.", "en": "Whoever does not thank people does not thank Allah.", "de": "Wer den Menschen nicht dankt, dankt Allah nicht."}, "s": {"az": "Əbu Davud, Tirmizi", "tr": "Ebû Dâvûd, Tirmizî", "en": "Abu Dawud, Tirmidhi", "de": "Abu Dawud, Tirmidhi"}}, {"ar": "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ", "t": {"tr": "İki kelime vardır ki dile hafif, mizanda ağır, Rahmân'a sevimlidir: \"Sübhânallâhi ve bi-hamdihî, Sübhânallâhi'l-azîm.\"", "az": "İki kəlmə var ki, dilə yüngül, tərəzidə ağır, Rəhmana sevimlidir: \"Subhanəllahi və bihamdihi, subhanəllahil-azim.\"", "en": "Two phrases are light on the tongue, heavy on the Scale, and beloved to the Most Merciful: \"Subḥānallāhi wa bi-ḥamdihi, Subḥānallāhil-ʿaẓīm.\"", "de": "Zwei Worte sind leicht auf der Zunge, schwer auf der Waage und dem Allerbarmer lieb: „Subhanallahi wa bi-hamdihi, Subhanallahil-azim.“"}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "الدُّعَاءُ هُوَ الْعِبَادَةُ", "t": {"tr": "Dua ibadetin ta kendisidir.", "az": "Dua ibadətin özüdür.", "en": "Supplication is worship itself.", "de": "Das Bittgebet ist der Gottesdienst selbst."}, "s": {"az": "Əbu Davud, Tirmizi", "tr": "Ebû Dâvûd, Tirmizî", "en": "Abu Dawud, Tirmidhi", "de": "Abu Dawud, Tirmidhi"}}, {"ar": "أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا", "t": {"tr": "Müminlerin iman bakımından en olgunu, ahlakı en güzel olanıdır.", "az": "İmanı ən kamil mömin əxlaqı ən gözəl olanıdır.", "en": "The most complete of the believers in faith is the one with the best character.", "de": "Der Gläubige mit dem vollkommensten Glauben ist der mit dem besten Charakter."}, "s": {"az": "Əbu Davud, Tirmizi", "tr": "Ebû Dâvûd, Tirmizî", "en": "Abu Dawud, Tirmidhi", "de": "Abu Dawud, Tirmidhi"}}, {"ar": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", "t": {"tr": "Sadaka maldan hiçbir şey eksiltmez.", "az": "Sədəqə maldan heç nə əskiltməz.", "en": "Charity does not decrease wealth.", "de": "Eine Spende mindert das Vermögen nicht."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "الْبِرُّ حُسْنُ الْخُلُقِ", "t": {"tr": "İyilik güzel ahlaktır.", "az": "Yaxşılıq gözəl əxlaqdır.", "en": "Righteousness is good character.", "de": "Rechtschaffenheit ist guter Charakter."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ", "t": {"tr": "Sana şüphe veren şeyi bırak, şüphe vermeyene geç.", "az": "Səni şübhəyə salanı burax, şübhəyə salmayana keç.", "en": "Leave what makes you doubt for what does not make you doubt.", "de": "Lass, was dich zweifeln lässt, für das, was dich nicht zweifeln lässt."}, "s": {"az": "Tirmizi, Nəsai", "tr": "Tirmizî, Nesâî", "en": "Tirmidhi, Nasa'i", "de": "Tirmidhi, Nasa'i"}}, {"ar": "ازْهَدْ فِي الدُّنْيَا يُحِبَّكَ اللهُ، وَازْهَدْ فِيمَا عِنْدَ النَّاسِ يُحِبُّوكَ", "t": {"tr": "Dünyaya gönül bağlama ki Allah seni sevsin. İnsanların elindekine göz dikme ki insanlar seni sevsin.", "az": "Dünyaya könül bağlama ki, Allah səni sevsin. İnsanların əlində olana göz dikmə ki, insanlar səni sevsin.", "en": "Be detached from this world and Allah will love you; be detached from what people possess and people will love you.", "de": "Entsage der Welt, so liebt dich Allah; entsage dem, was die Menschen besitzen, so lieben dich die Menschen."}, "s": {"az": "İbn Macə", "tr": "İbn Mâce", "en": "Ibn Majah", "de": "Ibn Madscha"}}, {"ar": "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ", "t": {"tr": "Dünyada bir garip veya yolcu gibi ol.", "az": "Dünyada qərib və ya yolçu kimi ol.", "en": "Be in this world as if you were a stranger or a traveller.", "de": "Sei in dieser Welt, als wärst du ein Fremder oder ein Durchreisender."}, "s": {"az": "Buxari", "tr": "Buhârî", "en": "Bukhari", "de": "Buchari"}}, {"ar": "الْمَرْءُ مَعَ مَنْ أَحَبَّ", "t": {"tr": "Kişi sevdiği ile beraberdir.", "az": "İnsan sevdiyi ilə birlikdədir.", "en": "A person will be with those he loves.", "de": "Der Mensch ist mit dem, den er liebt."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "إِنَّ اللهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ", "t": {"tr": "Allah sizin suretlerinize ve mallarınıza bakmaz; kalplerinize ve amellerinize bakar.", "az": "Allah sizin surətinizə və malınıza baxmaz, qəlbinizə və əməllərinizə baxar.", "en": "Allah does not look at your forms and your wealth, but He looks at your hearts and your deeds.", "de": "Allah schaut nicht auf eure Gestalt und euer Vermögen, sondern auf eure Herzen und eure Taten."}, "s": {"az": "Müslim", "tr": "Müslim", "en": "Muslim", "de": "Muslim"}}, {"ar": "الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ، ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ", "t": {"tr": "Merhamet edenlere Rahmân merhamet eder. Yerdekilere merhamet edin ki gökteki de size merhamet etsin.", "az": "Rəhm edənlərə Rəhman rəhm edər. Yerdəkilərə rəhm edin ki, göydəki də sizə rəhm etsin.", "en": "The merciful are shown mercy by the Most Merciful. Be merciful to those on earth, and the One in the heavens will be merciful to you.", "de": "Den Barmherzigen erweist der Allerbarmer Barmherzigkeit. Seid barmherzig zu denen auf der Erde, so wird Der im Himmel euch gegenüber barmherzig sein."}, "s": {"az": "Əbu Davud, Tirmizi", "tr": "Ebû Dâvûd, Tirmizî", "en": "Abu Dawud, Tirmidhi", "de": "Abu Dawud, Tirmidhi"}}, {"ar": "مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ", "t": {"tr": "İki serin vaktin namazını (sabah ve ikindi) kılan cennete girer.", "az": "İki sərin vaxtın namazını (sübh və əsr) qılan Cənnətə girər.", "en": "Whoever prays the two cool prayers (Fajr and ʿAṣr) will enter Paradise.", "de": "Wer die beiden kühlen Gebete (Fadschr und Asr) verrichtet, kommt ins Paradies."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "احْفَظِ اللهَ يَحْفَظْكَ", "t": {"tr": "Allah'ı(n emirlerini) koru ki Allah da seni korusun.", "az": "Allahın (əmrlərini) qoru ki, Allah da səni qorusun.", "en": "Be mindful of Allah (His commands), and Allah will protect you.", "de": "Achte auf Allah (Seine Gebote), so wird Allah dich behüten."}, "s": {"az": "Tirmizi", "tr": "Tirmizî", "en": "Tirmidhi", "de": "Tirmidhi"}}, {"ar": "الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا", "t": {"tr": "Mümin mümine karşı, parçaları birbirini destekleyen bir bina gibidir.", "az": "Mömin möminə qarşı bir bina kimidir, hissələri bir-birini möhkəmləndirər.", "en": "The believer to the believer is like a building whose parts support one another.", "de": "Der Gläubige ist für den Gläubigen wie ein Gebäude, dessen Teile einander stützen."}, "s": {"az": "Buxari, Müslim", "tr": "Buhârî, Müslim", "en": "Bukhari, Muslim", "de": "Buchari, Muslim"}}, {"ar": "لَا ضَرَرَ وَلَا ضِرَارَ", "t": {"tr": "Zarar vermek de yoktur, zarara zararla karşılık vermek de.", "az": "Nə zərər vermək olar, nə də zərərə zərərlə cavab vermək.", "en": "There should be neither harm nor reciprocating harm.", "de": "Es gibt weder Schaden noch Schadenszufügung als Vergeltung."}, "s": {"az": "İbn Macə", "tr": "İbn Mâce", "en": "Ibn Majah", "de": "Ibn Madscha"}}];
+const N = H.length;
+const KEY = "hadis40-v1";
+const SPEEDS = [1, .9, .8, .7, .6, .5];
+const REPS = [1, 3, 5, 10, 20];
+const GAPS = [0, 3, 5, 10];
+const FS = [{k:"S",v:26},{k:"M",v:32},{k:"L",v:38},{k:"XL",v:46}];
+const LANGS = ["tr","az","en","de"];
+const L = {
+ tr:{h:"Hadis",hide:"Metni gizle",show:"Metni göster",done:"Ezberledim",isdone:"Ezberlendi",peek:"Metin gizli. Göstermek için dokunun",rep:"Tekrar",list:"40 hadis",cnt:"ezber",green:"Yeşil: ezberlendi",frame:"Çerçeve: şu anki hadis",set:"Dinleme ayarları",speed:"Hız",reps:"Tekrar sayısı",gap:"Tekrarlar arası bekleme",auto:"Sonra sıradaki hadise geç",fs:"Arapça yazı boyutu",sec:"sn",play:"Oynat",pause:"Duraklat",fin:"tekrar bitti"},
+ az:{h:"Hədis",hide:"Mətni gizlət",show:"Mətni göstər",done:"Əzbərlədim",isdone:"Əzbərlənib",peek:"Mətn gizlidir. Göstərmək üçün toxunun",rep:"Təkrar",list:"40 hədis",cnt:"əzbər",green:"Yaşıl: əzbərlənib",frame:"Çərçivə: hazırkı hədis",set:"Dinləmə ayarları",speed:"Sürət",reps:"Təkrar sayı",gap:"Təkrarlar arası fasilə",auto:"Sonra növbəti hədisə keç",fs:"Ərəb yazısının ölçüsü",sec:"san",play:"Oynat",pause:"Dayandır",fin:"təkrar bitdi"},
+ en:{h:"Hadith",hide:"Hide text",show:"Show text",done:"Memorized",isdone:"Memorized ✓",peek:"Text is hidden. Tap to show",rep:"Repeat",list:"40 hadiths",cnt:"memorized",green:"Green: memorized",frame:"Outline: current hadith",set:"Listening settings",speed:"Speed",reps:"Repeat count",gap:"Pause between repeats",auto:"Then go to the next hadith",fs:"Arabic text size",sec:"s",play:"Play",pause:"Pause",fin:"repeats finished"},
+ de:{h:"Hadith",hide:"Text ausblenden",show:"Text anzeigen",done:"Auswendig gelernt",isdone:"Gelernt ✓",peek:"Text ist ausgeblendet. Zum Anzeigen tippen",rep:"Wiederholung",list:"40 Hadithe",cnt:"gelernt",green:"Grün: gelernt",frame:"Rahmen: aktueller Hadith",set:"Wiedergabe-Einstellungen",speed:"Tempo",reps:"Anzahl Wiederholungen",gap:"Pause zwischen Wiederholungen",auto:"Danach zum nächsten Hadith",fs:"Größe der arabischen Schrift",sec:"s",play:"Abspielen",pause:"Pause",fin:"Wiederholungen beendet"}
+};
+const $ = id => document.getElementById(id);
+
+let S = {lang:"tr", i:0, speed:1, reps:10, gap:3, auto:false, hide:false, fs:32, done:[]};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+if (!LANGS.includes(S.lang)) S.lang = "tr";
+S.i = Math.min(Math.max(0, S.i|0), N-1);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const au = $("au");
+let rep = 0, playing = false, gapTimer = null;
+
+function fmt(t){ t = Math.max(0, Math.round(t||0)); return Math.floor(t/60) + ":" + String(t%60).padStart(2,"0"); }
+function pct(v){ return Math.round(v*100) + "%"; }
+
+function applyRate(){
+  au.defaultPlaybackRate = S.speed; au.playbackRate = S.speed;
+  au.preservesPitch = true; au.mozPreservesPitch = true; au.webkitPreservesPitch = true;
+}
+
+function render(){
+  const h = H[S.i];
+  $("ar").textContent = h.ar;
+  $("ar").style.fontSize = S.fs + "px";
+  const T = L[S.lang];
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll("[data-i]").forEach(e => { e.textContent = T[e.dataset.i]; });
+  $("tr").textContent = h.t[S.lang];
+  $("tr").lang = S.lang;
+  $("src").textContent = h.s[S.lang];
+  $("titleTxt").textContent = T.h + " " + (S.i+1) + " / " + N;
+  [...$("langs").children].forEach(b => { const on = b.dataset.l === S.lang; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); });
+  const card = $("card");
+  card.classList.toggle("hide", S.hide); card.classList.remove("peek");
+  $("hideBtn").classList.toggle("on2", S.hide);
+  $("hideBtn").setAttribute("aria-pressed", S.hide);
+  $("hideBtn").querySelector("span").textContent = S.hide ? T.show : T.hide;
+  const d = S.done.includes(S.i);
+  $("doneBtn").classList.toggle("on", d);
+  $("doneBtn").setAttribute("aria-pressed", d);
+  $("doneBtn").querySelector("span").textContent = d ? T.isdone : T.done;
+  $("speedTxt").textContent = pct(S.speed);
+  $("repBtnTxt").textContent = S.reps;
+  renderRep(); renderGrid(); renderSettings();
+}
+function renderRep(){ $("repTxt").textContent = rep + " / " + S.reps; }
+function setPlayIcon(){
+  $("icPlay").style.display = playing ? "none" : "";
+  $("icPause").style.display = playing ? "" : "none";
+  $("playBtn").setAttribute("aria-label", playing ? L[S.lang].pause : L[S.lang].play);
+  if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+}
+function renderGrid(){
+  const g = $("grid");
+  if (!g.children.length) {
+    for (let k = 0; k < N; k++) {
+      const b = document.createElement("button");
+      b.textContent = k+1; b.setAttribute("aria-label", "Hədis " + (k+1));
+      b.onclick = () => { closeSheets(); go(k, playing); };
+      g.appendChild(b);
+    }
+  }
+  [...g.children].forEach((b,k) => { b.classList.toggle("done", S.done.includes(k)); b.classList.toggle("cur", k === S.i); });
+  $("doneCnt").textContent = S.done.length + " / " + N + " " + L[S.lang].cnt;
+}
+function opts(el, list, cur, label, onPick){
+  el.innerHTML = "";
+  list.forEach(v => {
+    const b = document.createElement("button");
+    b.className = "opt" + (v.v !== undefined ? (v.v === cur ? " sel" : "") : (v === cur ? " sel" : ""));
+    b.textContent = label(v);
+    b.setAttribute("aria-pressed", b.classList.contains("sel"));
+    b.onclick = () => onPick(v.v !== undefined ? v.v : v);
+    el.appendChild(b);
+  });
+}
+function renderSettings(){
+  opts($("speedOpts"), SPEEDS, S.speed, pct, v => { S.speed = v; applyRate(); save(); render(); });
+  opts($("repOpts"), REPS, S.reps, v => v, v => setReps(v));
+  opts($("gapOpts"), GAPS, S.gap, v => v + " " + L[S.lang].sec, v => { S.gap = v; save(); render(); });
+  opts($("fsOpts"), FS, S.fs, v => v.k, v => { S.fs = v; save(); render(); });
+  $("repOut").textContent = S.reps;
+  $("autoSw").setAttribute("aria-checked", S.auto);
+}
+function setReps(v){ S.reps = Math.min(99, Math.max(1, v)); save(); render(); }
+
+function clearGap(){ if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; } }
+
+function load(k){
+  clearGap();
+  au.src = "audio/" + String(k+1).padStart(2,"0") + ".mp3";
+  applyRate();
+  $("prog").style.width = "0"; $("tCur").textContent = "0:00"; $("tDur").textContent = "0:00";
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: L[S.lang].h + " " + (k+1), artist: H[k].t[S.lang], album: "40 " + L[S.lang].h });
+  }
+}
+function go(k, autoplay){
+  S.i = (k + N) % N; save();
+  rep = 0; load(S.i); render();
+  if (autoplay) start(); else { playing = false; setPlayIcon(); }
+}
+function playOnce(){
+  applyRate();
+  const p = au.play();
+  if (p && p.catch) p.catch(() => { playing = false; setPlayIcon(); });
+}
+function start(){
+  if (rep >= S.reps) rep = 0;
+  rep++; renderRep();
+  playing = true; setPlayIcon();
+  au.currentTime = 0; playOnce();
+}
+function toggle(){
+  if (playing) {
+    playing = false; clearGap(); au.pause(); setPlayIcon();
+  } else if (rep > 0 && rep <= S.reps && au.currentTime > 0 && !au.ended) {
+    playing = true; setPlayIcon(); playOnce();
+  } else start();
+}
+
+au.addEventListener("loadedmetadata", () => { $("tDur").textContent = fmt(au.duration); applyRate(); });
+au.addEventListener("timeupdate", () => {
+  if (au.duration) $("prog").style.width = (au.currentTime / au.duration * 100) + "%";
+  $("tCur").textContent = fmt(au.currentTime);
+});
+au.addEventListener("ended", () => {
+  if (!playing) return;
+  $("prog").style.width = "100%";
+  if (rep < S.reps) {
+    const next = () => { gapTimer = null; if (!playing) return; rep++; renderRep(); au.currentTime = 0; playOnce(); };
+    if (S.gap > 0) gapTimer = setTimeout(next, S.gap * 1000); else next();
+  } else if (S.auto && S.i < N - 1) {
+    const nx = () => { gapTimer = null; if (playing) go(S.i + 1, true); };
+    if (S.gap > 0) gapTimer = setTimeout(nx, S.gap * 1000); else nx();
+  } else {
+    playing = false; setPlayIcon();
+    $("live").textContent = L[S.lang].h + " " + (S.i+1) + ": " + S.reps + " " + L[S.lang].fin;
+  }
+});
+
+$("playBtn").onclick = toggle;
+$("prevBtn").onclick = $("prevTop").onclick = () => go(S.i - 1, playing);
+$("nextBtn").onclick = $("nextTop").onclick = () => go(S.i + 1, playing);
+$("hideBtn").onclick = () => { S.hide = !S.hide; save(); render(); };
+$("hiddenBox").onclick = () => $("card").classList.add("peek");
+$("card").addEventListener("click", e => { if (S.hide && e.target.id !== "hiddenBox" && $("card").classList.contains("peek")) $("card").classList.remove("peek"); });
+$("doneBtn").onclick = () => {
+  const k = S.done.indexOf(S.i);
+  if (k >= 0) S.done.splice(k, 1); else S.done.push(S.i);
+  save(); render();
+};
+$("repMinus").onclick = () => setReps(S.reps - 1);
+$("repPlus").onclick = () => setReps(S.reps + 1);
+$("autoSw").onclick = () => { S.auto = !S.auto; save(); render(); };
+
+function openSheet(id){ $("overlay").classList.add("open"); $(id).classList.add("open"); }
+function closeSheets(){ $("overlay").classList.remove("open"); document.querySelectorAll(".sheet").forEach(s => s.classList.remove("open")); }
+$("openList").onclick = () => openSheet("listSheet");
+$("speedBtn").onclick = $("repBtn").onclick = () => openSheet("setSheet");
+$("closeSet").onclick = closeSheets;
+$("overlay").onclick = closeSheets;
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeSheets();
+  if (e.target.tagName === "BUTTON") return;
+  if (e.key === " ") { e.preventDefault(); toggle(); }
+  if (e.key === "ArrowRight") go(S.i + 1, playing);
+  if (e.key === "ArrowLeft") go(S.i - 1, playing);
+});
+
+let tx = 0, ty = 0;
+$("main").addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+$("main").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 50) go(S.i + (dx < 0 ? 1 : -1), playing);
+}, {passive:true});
+
+if ("mediaSession" in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler("play", () => { if (!playing) toggle(); });
+    navigator.mediaSession.setActionHandler("pause", () => { if (playing) toggle(); });
+    navigator.mediaSession.setActionHandler("nexttrack", () => go(S.i + 1, playing));
+    navigator.mediaSession.setActionHandler("previoustrack", () => go(S.i - 1, playing));
+  } catch (e) {}
+}
+
+LANGS.forEach(l => {
+  const b = document.createElement("button");
+  b.dataset.l = l; b.textContent = l.toUpperCase();
+  b.onclick = () => { S.lang = l; save(); render(); setPlayIcon(); };
+  $("langs").appendChild(b);
+});
+load(S.i); render(); setPlayIcon();
+</script>
+</body>
+</html>
